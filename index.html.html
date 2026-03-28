@@ -1,0 +1,1540 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>나의 핵심가치 발견 & AI시대 비전코칭</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;900&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f5f0ea;
+            --surface: #ffffff;
+            --surface2: #faf7f2;
+            --surface3: #f0ebe3;
+            --border: #e0d8cc;
+            --text: #2c2418;
+            --text-dim: #6b5e50;
+            --text-muted: #a09484;
+            --accent: #9c7a3c;
+            --accent-light: #b8923e;
+            --accent-dark: #7a5c28;
+            --accent-glow: rgba(156,122,60,0.08);
+            --green: #2d9d5a;
+            --green-dim: rgba(45,157,90,0.08);
+            --blue: #3b7dd8;
+            --purple: #7c5cbf;
+            --rose: #d4506a;
+            --radius: 16px;
+            --radius-sm: 10px;
+        }
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        /* ───── Background ambience ───── */
+        body::before {
+            content: '';
+            position: fixed; top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: radial-gradient(ellipse at 30% 20%, rgba(156,122,60,0.06) 0%, transparent 50%),
+                        radial-gradient(ellipse at 70% 80%, rgba(59,125,216,0.04) 0%, transparent 50%);
+            pointer-events: none; z-index: 0;
+        }
+        .app-wrap {
+            position: relative; z-index: 1;
+            max-width: 880px; margin: 0 auto;
+            padding: 24px 16px 60px;
+        }
+        /* ───── Header ───── */
+        .app-header {
+            text-align: center; padding: 48px 0 32px;
+        }
+        .app-header .label {
+            display: inline-block;
+            font-size: 11px; letter-spacing: 4px; text-transform: uppercase;
+            color: var(--accent); border: 1px solid var(--accent-dark);
+            padding: 6px 18px; border-radius: 100px; margin-bottom: 20px;
+        }
+        .app-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(28px, 5vw, 44px);
+            font-weight: 700; color: var(--text);
+            line-height: 1.3; margin-bottom: 12px;
+        }
+        .app-header h1 em {
+            font-style: normal; color: var(--accent);
+        }
+        .app-header p {
+            color: var(--text-dim); font-size: 15px; line-height: 1.7;
+            max-width: 520px; margin: 0 auto;
+        }
+        /* ───── Progress ───── */
+        .progress-bar {
+            display: flex; align-items: center; gap: 0;
+            margin: 0 auto 40px; max-width: 480px;
+        }
+        .progress-step {
+            display: flex; align-items: center; justify-content: center;
+            width: 40px; height: 40px; border-radius: 50%;
+            background: var(--surface2); border: 2px solid var(--border);
+            font-size: 14px; font-weight: 600; color: var(--text-muted);
+            transition: all 0.5s ease; flex-shrink: 0; position: relative;
+        }
+        .progress-step.active {
+            border-color: var(--accent); color: var(--accent);
+            background: var(--accent-glow);
+            box-shadow: 0 0 16px rgba(156,122,60,0.15);
+        }
+        .progress-step.done {
+            border-color: var(--green); color: #fff;
+            background: var(--green);
+        }
+        .progress-step .step-label {
+            position: absolute; bottom: -22px; left: 50%; transform: translateX(-50%);
+            font-size: 10px; letter-spacing: 1px; white-space: nowrap;
+            color: var(--text-muted); font-weight: 400;
+        }
+        .progress-step.active .step-label { color: var(--accent); }
+        .progress-step.done .step-label { color: var(--green); }
+        .progress-line {
+            flex: 1; height: 2px; background: var(--border); transition: background 0.5s;
+        }
+        .progress-line.done { background: var(--green); }
+        /* ───── Panels ───── */
+        .panel {
+            display: none; animation: fadeUp 0.6s ease;
+        }
+        .panel.active { display: block; }
+        @keyframes fadeUp {
+            from { opacity:0; transform:translateY(24px); }
+            to { opacity:1; transform:translateY(0); }
+        }
+        .panel-title {
+            text-align: center; margin-bottom: 8px;
+            font-size: 22px; font-weight: 700;
+        }
+        .panel-sub {
+            text-align: center; color: var(--text-dim);
+            font-size: 14px; margin-bottom: 28px; line-height: 1.6;
+        }
+        .counter-badge {
+            display: inline-flex; align-items: center; gap: 6px;
+            background: var(--surface2); border: 1px solid var(--border);
+            padding: 8px 20px; border-radius: 100px;
+            font-size: 14px; font-weight: 600; margin: 0 auto 28px; 
+            text-align: center;
+        }
+        .counter-badge span { color: var(--accent); font-size: 20px; }
+        /* ───── Category / Cards ───── */
+        .category-section { margin-bottom: 32px; }
+        /* ───── Step 1 notice ───── */
+        .step1-notice {
+            display: flex; align-items: flex-start; gap: 10px;
+            background: var(--accent-glow); border: 1px solid var(--accent-dark);
+            border-radius: var(--radius-sm); padding: 14px 18px;
+            margin-bottom: 24px; font-size: 13px; line-height: 1.6;
+            color: var(--text-dim);
+        }
+        .step1-notice strong { color: var(--accent); font-weight: 700; }
+        .step1-notice-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+        /* ───── Category header with counter ───── */
+        .cat-header {
+            display: flex; align-items: center; gap: 10px;
+            padding-bottom: 10px; margin-bottom: 14px;
+            border-bottom: 1px solid var(--border);
+        }
+        .cat-header-bar {
+            width: 4px; height: 18px; border-radius: 2px;
+            background: var(--accent); flex-shrink: 0;
+        }
+        .cat-header-name {
+            flex: 1; font-size: 13px; font-weight: 600;
+            letter-spacing: 2px; text-transform: uppercase;
+            color: var(--accent);
+        }
+        .cat-header-counter {
+            display: flex; align-items: center; gap: 6px; flex-shrink: 0;
+        }
+        .cat-header-counter .cat-cnt {
+            font-size: 12px; font-weight: 700; color: var(--text-muted);
+        }
+        .cat-header-counter .cat-cnt b { color: var(--accent); }
+        .cat-dots {
+            display: flex; gap: 4px;
+        }
+        .cat-dot {
+            width: 8px; height: 8px; border-radius: 50%;
+            border: 2px solid var(--border); transition: all 0.3s;
+        }
+        .cat-dot.filled {
+            background: var(--accent); border-color: var(--accent);
+        }
+        .cat-header.cat-full .cat-header-name { color: var(--green); }
+        .cat-header.cat-full .cat-header-bar { background: var(--green); }
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 10px;
+        }
+        .value-card {
+            position: relative;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 14px 16px;
+            cursor: pointer; user-select: none;
+            transition: all 0.25s ease;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+        }
+        .value-card:hover {
+            border-color: var(--text-muted);
+            background: var(--surface2);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+        .value-card.selected {
+            border-color: var(--accent);
+            background: var(--accent-glow);
+            box-shadow: 0 2px 12px rgba(156,122,60,0.12);
+        }
+        .value-card.disabled {
+            opacity: 0.3; pointer-events: none;
+        }
+        .value-card .vc-name {
+            font-weight: 700; font-size: 15px; margin-bottom: 4px;
+        }
+        .value-card.selected .vc-name { color: var(--accent-light); }
+        .value-card .vc-desc {
+            font-size: 12px; color: var(--text-dim); line-height: 1.5;
+        }
+        .value-card .vc-check {
+            position: absolute; top: 12px; right: 12px;
+            width: 22px; height: 22px; border-radius: 50%;
+            border: 2px solid var(--border); display: flex;
+            align-items: center; justify-content: center;
+            font-size: 12px; transition: all 0.2s;
+        }
+        .value-card.selected .vc-check {
+            border-color: var(--accent); background: var(--accent); color: #fff;
+        }
+        /* ───── Step 2 cards ───── */
+        .step2-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 12px;
+        }
+        .step2-card {
+            position: relative;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 20px 22px;
+            cursor: pointer; transition: all 0.3s;
+        }
+        .step2-card:hover { border-color: var(--text-muted); }
+        .step2-card.selected {
+            border-color: var(--accent);
+            background: linear-gradient(135deg, var(--accent-glow), transparent);
+        }
+        .step2-card.disabled { opacity: 0.25; pointer-events: none; }
+        .step2-card .s2-rank {
+            display: none; position: absolute; top: -10px; right: -10px;
+            width: 28px; height: 28px; border-radius: 50%;
+            background: var(--accent); color: #fff;
+            font-size: 13px; font-weight: 700;
+            display: flex; align-items: center; justify-content: center;
+            opacity: 0; transform: scale(0); transition: all 0.3s;
+        }
+        .step2-card.selected .s2-rank {
+            opacity: 1; transform: scale(1); display: flex;
+        }
+        .step2-card .s2-name { font-size: 18px; font-weight: 700; margin-bottom: 6px; }
+        .step2-card.selected .s2-name { color: var(--accent-light); }
+        .step2-card .s2-desc { font-size: 13px; color: var(--text-dim); line-height: 1.6; }
+        /* ───── Step 3: deep reflection ───── */
+        .step3-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 12px;
+        }
+        .step3-card {
+            position: relative;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 20px 22px;
+            cursor: pointer; transition: all 0.3s;
+        }
+        .step3-card:hover { border-color: var(--text-muted); }
+        .step3-card.selected {
+            border-color: var(--accent);
+            background: linear-gradient(135deg, var(--accent-glow), transparent);
+            box-shadow: 0 2px 16px rgba(156,122,60,0.1);
+        }
+        .step3-card.disabled { opacity: 0.25; pointer-events: none; }
+        .step3-card .s3-name { font-size: 18px; font-weight: 700; margin-bottom: 6px; }
+        .step3-card.selected .s3-name { color: var(--accent-light); }
+        .step3-card .s3-desc { font-size: 13px; color: var(--text-dim); line-height: 1.6; }
+        .step3-card .s3-check {
+            position: absolute; top: 14px; right: 14px;
+            width: 26px; height: 26px; border-radius: 50%;
+            border: 2px solid var(--border);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 14px; transition: all 0.25s;
+        }
+        .step3-card.selected .s3-check {
+            border-color: var(--accent); background: var(--accent); color: #fff;
+        }
+        /* ───── Reflection textarea ───── */
+        .reflection-box {
+            margin-top: 24px; padding: 20px;
+            background: var(--surface); border: 1px solid var(--border);
+            border-radius: var(--radius);
+        }
+        .reflection-box label {
+            display: block; font-size: 14px; font-weight: 600;
+            color: var(--accent); margin-bottom: 10px;
+        }
+        .reflection-box textarea {
+            width: 100%; min-height: 80px; background: var(--surface2);
+            border: 1px solid var(--border); border-radius: var(--radius-sm);
+            color: var(--text); font-family: inherit; font-size: 14px;
+            padding: 14px; resize: vertical; outline: none;
+            transition: border-color 0.3s;
+        }
+        .reflection-box textarea:focus { border-color: var(--accent); }
+        .reflection-box textarea::placeholder { color: var(--text-muted); }
+        /* ───── Buttons ───── */
+        .btn {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 14px 36px; border: none; border-radius: 100px;
+            font-family: inherit; font-size: 15px; font-weight: 600;
+            cursor: pointer; transition: all 0.3s; outline: none;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+            color: #fff;
+        }
+        .btn-primary:hover:not(:disabled) {
+            box-shadow: 0 4px 24px rgba(156,122,60,0.3);
+            transform: translateY(-1px);
+        }
+        .btn-primary:disabled { opacity: 0.3; cursor: not-allowed; }
+        .btn-secondary {
+            background: var(--surface2); color: var(--text); border: 1px solid var(--border);
+        }
+        .btn-secondary:hover { border-color: var(--text-muted); }
+        .btn-ghost {
+            background: transparent; color: var(--accent); border: 1px solid var(--accent-dark);
+        }
+        .btn-ghost:hover { background: var(--accent-glow); }
+        .btn-row {
+            display: flex; justify-content: center; gap: 12px;
+            flex-wrap: wrap; margin-top: 36px;
+        }
+        /* ───── Result card ───── */
+        .result-hero {
+            text-align: center; padding: 48px 24px 36px;
+            background: linear-gradient(180deg, rgba(156,122,60,0.07), transparent);
+            border: 1px solid var(--accent-dark);
+            border-radius: 24px; margin-bottom: 32px;
+            box-shadow: 0 2px 12px rgba(156,122,60,0.08);
+        }
+        .result-hero .rh-label {
+            font-size: 11px; letter-spacing: 4px; text-transform: uppercase;
+            color: var(--accent); margin-bottom: 20px;
+        }
+        .result-values {
+            display: flex; justify-content: center; gap: 16px;
+            flex-wrap: wrap; margin-bottom: 24px;
+        }
+        .result-value-tag {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(22px, 4vw, 32px);
+            font-weight: 700; color: var(--accent-light);
+            padding: 8px 0; position: relative;
+        }
+        .result-value-tag + .result-value-tag::before {
+            content: '·'; position: absolute; left: -12px;
+            color: var(--accent-dark);
+        }
+        .result-intro-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 28px 24px;
+            margin-bottom: 32px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+        }
+        .result-intro-card h3 {
+            font-size: 15px; font-weight: 600; color: var(--accent);
+            margin-bottom: 14px; display: flex; align-items: center; gap: 8px;
+        }
+        .result-intro-card p {
+            font-size: 16px; line-height: 1.9; color: var(--text);
+        }
+        .result-intro-card p b { color: var(--accent-light); font-weight: 700; }
+        /* ───── Vision coaching ───── */
+        .coaching-section {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 32px 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+        }
+        .coaching-section h3 {
+            font-size: 17px; font-weight: 700; margin-bottom: 6px;
+            display: flex; align-items: center; gap: 10px;
+        }
+        .coaching-section h3 .icon {
+            width: 32px; height: 32px; border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 16px; flex-shrink: 0;
+        }
+        .coaching-section .cs-sub {
+            font-size: 12px; color: var(--text-muted); margin-bottom: 20px;
+            padding-left: 42px;
+        }
+        .coaching-section p {
+            font-size: 14px; line-height: 1.8; color: var(--text-dim);
+            margin-bottom: 16px;
+        }
+        .coaching-section p strong { color: var(--text); font-weight: 600; }
+        /* ───── Checklist ───── */
+        .checklist { list-style: none; padding: 0; }
+        .checklist li {
+            display: flex; align-items: flex-start; gap: 12px;
+            padding: 12px 14px; margin-bottom: 6px;
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            cursor: pointer; transition: all 0.2s;
+            font-size: 14px; line-height: 1.6; color: var(--text-dim);
+        }
+        .checklist li:hover { border-color: var(--text-muted); }
+        .checklist li.checked {
+            border-color: var(--accent-dark);
+            background: var(--accent-glow);
+        }
+        .checklist li.checked .cl-text { color: var(--text); }
+        .checklist li .cl-box {
+            width: 22px; height: 22px; border-radius: 6px;
+            border: 2px solid var(--border); flex-shrink: 0;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 13px; margin-top: 1px; transition: all 0.2s;
+        }
+        .checklist li.checked .cl-box {
+            border-color: var(--accent); background: var(--accent); color: #fff;
+        }
+        .cl-text { flex: 1; }
+        .cl-text strong { color: var(--text); font-weight: 600; }
+        /* ───── Checklist areas ───── */
+        .cl-overall {
+            display: flex; align-items: center; gap: 16px;
+            background: var(--surface2); border: 1px solid var(--border);
+            border-radius: var(--radius); padding: 16px 20px;
+            margin-bottom: 20px;
+        }
+        .cl-overall-ring {
+            position: relative; width: 48px; height: 48px; flex-shrink: 0;
+        }
+        .cl-overall-ring svg { width: 48px; height: 48px; }
+        .cl-ring-num {
+            position: absolute; inset: 0;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 15px; font-weight: 700; color: var(--accent);
+        }
+        .cl-overall-info { flex: 1; }
+        .cl-overall-title { font-size: 15px; font-weight: 700; color: var(--text); }
+        .cl-overall-title span { color: var(--accent); }
+        .cl-overall-desc { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+        .cl-area {
+            margin-bottom: 20px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            background: var(--surface2);
+        }
+        .cl-area-header {
+            display: flex; align-items: center; gap: 12px;
+            padding: 14px 18px;
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+        }
+        .cl-area-icon {
+            width: 36px; height: 36px; border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 18px; flex-shrink: 0;
+        }
+        .cl-area-meta { flex: 1; }
+        .cl-area-name { font-size: 14px; font-weight: 700; color: var(--text); }
+        .cl-area-counter { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+        .cl-area-counter .cl-area-cnt { color: var(--accent); font-weight: 700; }
+        .cl-area-dots {
+            display: flex; gap: 5px; flex-shrink: 0;
+        }
+        .cl-dot {
+            width: 10px; height: 10px; border-radius: 50%;
+            border: 2px solid var(--border);
+            transition: all 0.3s;
+        }
+        .cl-dot.filled {
+            background: var(--accent); border-color: var(--accent);
+        }
+        .cl-area .checklist {
+            padding: 8px 12px;
+        }
+        .cl-area .checklist li {
+            background: var(--surface);
+            border-color: var(--border);
+        }
+        .cl-area .checklist li.disabled-item {
+            opacity: 0.35; pointer-events: none;
+        }
+        .cl-area.area-full .cl-area-header {
+            border-bottom-color: var(--accent);
+        }
+        /* ───── Quote box ───── */
+        .quote-box {
+            border-left: 3px solid var(--accent);
+            padding: 16px 20px;
+            background: var(--accent-glow);
+            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+            margin: 16px 0;
+            font-size: 14px; line-height: 1.8; color: var(--text);
+            font-style: italic;
+        }
+        .quote-box .source {
+            display: block; font-style: normal; font-size: 12px;
+            color: var(--text-muted); margin-top: 8px;
+        }
+        /* ───── Responsive ───── */
+        @media (max-width: 600px) {
+            .app-wrap { padding: 16px 12px 40px; }
+            .values-grid { grid-template-columns: 1fr; }
+            .step2-grid, .step3-grid { grid-template-columns: 1fr; }
+            .result-values { gap: 8px; }
+            .btn { padding: 12px 24px; font-size: 14px; }
+            .coaching-section { padding: 24px 16px; }
+        }
+        /* ───── Scroll ───── */
+        html { scroll-behavior: smooth; }
+        /* ───── Certificate overlay (print & save) ───── */
+        .cert-overlay {
+            display: none;
+            position: fixed; inset: 0; z-index: 9999;
+            background: #fff;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        .cert-overlay.open { display: block; }
+        .cert-toolbar {
+            position: sticky; top: 0; z-index: 10;
+            display: flex; align-items: center; justify-content: space-between;
+            gap: 8px; padding: 12px 20px;
+            background: #f5f0ea; border-bottom: 1px solid #e0d8cc;
+        }
+        .cert-toolbar-info {
+            font-size: 12px; color: #6b5e50; line-height: 1.5;
+        }
+        .cert-toolbar-info strong { color: #2c2418; }
+        .cert-toolbar-info kbd {
+            display: inline-block; padding: 1px 6px; border-radius: 4px;
+            background: #fff; border: 1px solid #ccc; font-size: 11px;
+            font-family: inherit; color: #333;
+        }
+        .cert-toolbar-btns { display: flex; gap: 8px; flex-shrink: 0; }
+        .cert-btn {
+            padding: 8px 16px; border-radius: 8px; border: 1px solid #ccc;
+            background: #fff; color: #333; font-family: inherit;
+            font-size: 13px; font-weight: 600; cursor: pointer;
+        }
+        .cert-btn:hover { background: #f0ebe3; }
+        .cert-btn-accent {
+            background: #9c7a3c; color: #fff; border-color: #9c7a3c;
+        }
+        .cert-btn-accent:hover { background: #7a5c28; }
+        .cert-content {
+            max-width: 650px; margin: 40px auto; padding: 0 20px 60px;
+        }
+        .cert-card {
+            border: 3px double #c9a55c; padding: 40px 36px;
+            text-align: center; background: #fff;
+        }
+        .cert-card h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px; color: #333; margin: 0 0 4px;
+        }
+        .cert-card .cert-sub {
+            font-size: 11px; color: #888; letter-spacing: 3px; margin-bottom: 28px;
+        }
+        .cert-vals {
+            display: flex; justify-content: center; gap: 16px;
+            flex-wrap: wrap; margin-bottom: 20px;
+        }
+        .cert-val {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px; font-weight: 700; color: #a07830;
+        }
+        .cert-val-dot { font-size: 24px; color: #ccc; }
+        .cert-intro {
+            font-size: 14px; line-height: 1.9; color: #444;
+            max-width: 500px; margin: 0 auto 24px; text-align: left;
+        }
+        .cert-intro b { color: #a07830; }
+        .cert-date { font-size: 12px; color: #aaa; margin-top: 16px; }
+        .cert-cl {
+            text-align: left; margin-top: 28px; padding-top: 20px;
+            border-top: 1px solid #ddd;
+        }
+        .cert-cl h4 { font-size: 13px; color: #333; margin-bottom: 10px; }
+        .cert-cl ul { list-style: none; padding: 0; margin: 0; }
+        .cert-cl li {
+            font-size: 12px; color: #555; padding: 3px 0 3px 22px;
+            position: relative;
+        }
+        .cert-cl li::before {
+            content: '☑'; position: absolute; left: 0; color: #a07830;
+        }
+        .cert-brand {
+            margin-top: 32px; padding-top: 20px; border-top: 1px solid #eee;
+            text-align: center;
+        }
+        .cert-brand-name {
+            font-size: 13px; font-weight: 700; color: #9c7a3c; letter-spacing: 1px;
+        }
+        .cert-brand-sub { font-size: 11px; color: #aaa; margin-top: 4px; }
+        /* ───── Copy toast ───── */
+        .copy-toast {
+            position: fixed; bottom: 24px; left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: #2c2418; color: #fff; padding: 10px 24px;
+            border-radius: 10px; font-size: 14px; font-weight: 600;
+            opacity: 0; transition: all 0.3s; pointer-events: none; z-index: 10000;
+        }
+        .copy-toast.show {
+            opacity: 1; transform: translateX(-50%) translateY(0);
+        }
+        @media print {
+            .cert-toolbar { display: none !important; }
+            .cert-content { margin: 0 auto; padding: 20px; }
+        }
+        /* ───── Tooltip on value hover ───── */
+        .value-card::after {
+            content: attr(data-tip);
+            position: absolute; bottom: calc(100% + 6px);
+            left: 50%; transform: translateX(-50%) scale(0.95);
+            background: var(--surface); color: var(--text);
+            font-size: 11px; padding: 6px 12px; border-radius: 8px;
+            white-space: nowrap; opacity: 0; pointer-events: none;
+            transition: all 0.2s; border: 1px solid var(--border);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-wrap">
+    <!-- HEADER -->
+    <header class="app-header">
+        <div class="label">Core Values Discovery</div>
+        <h1>나만의 <em>핵심가치</em>를 발견하고<br>AI시대 <em>비전</em>을 설계하세요</h1>
+        <p>당신의 삶을 이끄는 가장 깊은 가치를 발견하고, 다가오는 AI시대를 준비하는 비전 코칭까지 함께합니다.</p>
+    </header>
+
+    <!-- PROGRESS -->
+    <div class="progress-bar" id="progressBar">
+        <div class="progress-step active" id="ps1">1<span class="step-label">선택</span></div>
+        <div class="progress-line" id="pl1"></div>
+        <div class="progress-step" id="ps2">2<span class="step-label">압축</span></div>
+        <div class="progress-line" id="pl2"></div>
+        <div class="progress-step" id="ps3">3<span class="step-label">핵심</span></div>
+        <div class="progress-line" id="pl3"></div>
+        <div class="progress-step" id="ps4">4<span class="step-label">비전</span></div>
+    </div>
+
+    <!-- ════════ STEP 1 ════════ -->
+    <div class="panel active" id="panel1">
+        <div class="panel-title">마음이 끌리는 10가지 가치를 선택하세요</div>
+        <div class="panel-sub">직관적으로, 머리보다 가슴으로 선택해보세요. 정답은 없습니다.</div>
+        <div style="text-align:center">
+            <div class="counter-badge">전체 선택 <span id="c1">0</span> / 10</div>
+        </div>
+        <!-- Notice -->
+        <div class="step1-notice">
+            <span class="step1-notice-icon">💡</span>
+            <span>각 영역에서 <strong>최대 3개</strong>까지만 선택할 수 있습니다. 다양한 영역에서 골고루 골라보세요.</span>
+        </div>
+        <div id="step1Container"></div>
+        <div class="btn-row">
+            <button class="btn btn-primary" id="toStep2" disabled>다음 단계로 →</button>
+        </div>
+    </div>
+
+    <!-- ════════ STEP 2 ════════ -->
+    <div class="panel" id="panel2">
+        <div class="panel-title">5가지로 압축하세요</div>
+        <div class="panel-sub">선택한 10개 중, 삶에서 정말 포기할 수 없는 5가지만 남겨주세요.</div>
+        <div style="text-align:center">
+            <div class="counter-badge">선택 <span id="c2">0</span> / 5</div>
+        </div>
+        <div id="step2Container" class="step2-grid"></div>
+        <div class="btn-row">
+            <button class="btn btn-secondary" id="backTo1">← 이전</button>
+            <button class="btn btn-primary" id="toStep3" disabled>다음 단계로 →</button>
+        </div>
+    </div>
+
+    <!-- ════════ STEP 3 ════════ -->
+    <div class="panel" id="panel3">
+        <div class="panel-title">최종 3가지 핵심가치를 결정하세요</div>
+        <div class="panel-sub">이 3개의 단어가 곧 당신 자신입니다.<br>"나는 <strong>___</strong>, <strong>___</strong>, <strong>___</strong>의 사람입니다."</div>
+        <div style="text-align:center">
+            <div class="counter-badge">선택 <span id="c3">0</span> / 3</div>
+        </div>
+        <div id="step3Container" class="step3-grid"></div>
+        <div class="reflection-box" id="reflectionBox" style="display:none">
+            <label>💭 왜 이 3가지를 선택했나요? (선택사항)</label>
+            <textarea id="reflectionText" placeholder="이 가치들이 당신에게 특별한 이유를 자유롭게 적어보세요..."></textarea>
+        </div>
+        <div class="btn-row">
+            <button class="btn btn-secondary" id="backTo2">← 이전</button>
+            <button class="btn btn-primary" id="toResult" disabled>나의 핵심가치 확인 →</button>
+        </div>
+    </div>
+
+    <!-- ════════ STEP 4: RESULT + COACHING ════════ -->
+    <div class="panel" id="panel4">
+        <!-- Result hero -->
+        <div class="result-hero">
+            <div class="rh-label">My Core Values</div>
+            <div class="result-values" id="resultValues"></div>
+            <p style="color:var(--text-dim); font-size:14px; margin-top:8px;">이 세 단어가 당신의 정체성이자 나침반입니다.</p>
+        </div>
+
+        <!-- Self introduction -->
+        <div class="result-intro-card">
+            <h3>✦ 나를 소개합니다</h3>
+            <p id="resultIntro"></p>
+        </div>
+
+        <!-- Reflection if written -->
+        <div class="result-intro-card" id="resultReflection" style="display:none">
+            <h3>💭 나의 성찰</h3>
+            <p id="resultReflectionText" style="font-size:14px; color:var(--text-dim);"></p>
+        </div>
+
+        <!-- ═══ VISION COACHING ═══ -->
+        <div style="text-align:center; margin: 48px 0 28px;">
+            <div class="label" style="display:inline-block; font-size:11px; letter-spacing:4px; color:var(--accent); border:1px solid var(--accent-dark); padding:6px 18px; border-radius:100px;">AI시대 비전코칭</div>
+            <h2 style="font-size:22px; font-weight:700; margin-top:16px;">핵심가치 기반 미래 비전 설계</h2>
+            <p style="color:var(--text-dim); font-size:14px; margin-top:8px;">미래학자 최윤식 박사의 통찰을 바탕으로 설계된 비전 코칭입니다.</p>
+        </div>
+
+        <!-- Coaching 1: AI시대 통찰 -->
+        <div class="coaching-section">
+            <h3><span class="icon" style="background:rgba(96,165,250,0.15); color:var(--blue);">🔮</span> AI시대, 왜 핵심가치가 더 중요한가</h3>
+            <div class="cs-sub">미래학자 최윤식 박사의 관점</div>
+            <p>최윤식 박사는 <strong>"지식을 배우는 시대는 끝났다"</strong>고 단언합니다. AI가 박사급 추론과 복잡한 문제 해결 능력을 갖추면서, <strong>지식보다 지혜가, 기술보다 가치관이</strong> 더 중요해졌습니다.</p>
+            <div class="quote-box">
+                "AI 시대 국가의 생존은 AI의 역량과 AI를 사용하는 인간의 역량 두 가지에 달려 있다. 대담한 도전을 가능케 하는 용기는 의지가 아니라 통찰력에서 나온다."
+                <span class="source">— 최윤식, 아시아미래인재연구소</span>
+            </div>
+            <p>당신이 방금 발견한 핵심가치는 AI가 대체할 수 없는 <strong>당신만의 나침반</strong>입니다. AI는 도구이고, 그 도구를 어디로 향하게 할지 결정하는 것은 당신의 가치관입니다.</p>
+        </div>
+
+        <!-- Coaching 2: 패러다임 전환 -->
+        <div class="coaching-section">
+            <h3><span class="icon" style="background:rgba(167,139,250,0.15); color:var(--purple);">⚡</span> 제4의 물결과 당신의 핵심가치</h3>
+            <div class="cs-sub">패러다임 전환기의 생존 전략</div>
+            <p>최윤식 박사가 말하는 <strong>'제4의 물결'</strong> — AI·로봇·바이오가 융합하는 시대에서, 패러다임 전환기에는 <strong>주저할수록 몰락이 가속화</strong>됩니다. 하지만 핵심가치가 뚜렷한 사람은 변화 속에서도 흔들리지 않는 판단의 축을 갖게 됩니다.</p>
+            <p>당신의 핵심가치 <strong id="coachVal1"></strong>, <strong id="coachVal2"></strong>, <strong id="coachVal3"></strong>을(를) AI시대 비전과 연결해봅시다:</p>
+            <div id="valueConnectionList"></div>
+        </div>
+
+        <!-- Coaching 3: 비전 체크리스트 -->
+        <div class="coaching-section" id="checklistCoaching">
+            <h3><span class="icon" style="background:rgba(74,222,128,0.15); color:var(--green);">✅</span> AI시대 비전 체크리스트</h3>
+            <div class="cs-sub">지금 바로 시작할 수 있는 실천 항목</div>
+
+            <!-- Overall progress -->
+            <div class="cl-overall" id="clOverall">
+                <div class="cl-overall-ring">
+                    <svg viewBox="0 0 48 48">
+                        <circle cx="24" cy="24" r="20" fill="none" stroke="var(--border)" stroke-width="3"/>
+                        <circle id="clRingFill" cx="24" cy="24" r="20" fill="none" stroke="var(--accent)" stroke-width="3"
+                            stroke-dasharray="125.66" stroke-dashoffset="125.66" stroke-linecap="round"
+                            transform="rotate(-90 24 24)" style="transition:stroke-dashoffset 0.5s ease;"/>
+                    </svg>
+                    <span class="cl-ring-num" id="clRingNum">0</span>
+                </div>
+                <div class="cl-overall-info">
+                    <div class="cl-overall-title">나의 실천 선택 <span id="clTotalChecked">0</span> / <span id="clTotalMax">10</span></div>
+                    <div class="cl-overall-desc">4개 영역에서 각 2~3개씩, 나에게 맞는 실천을 골라보세요</div>
+                </div>
+            </div>
+
+            <p style="margin-bottom: 24px;">먼저 모든 항목을 천천히 읽어보세요. 그 다음, 각 영역에서 <strong>가장 실천하고 싶은 2~3개</strong>만 체크하세요.</p>
+
+            <!-- Area A -->
+            <div class="cl-area" data-area="A" data-max="3">
+                <div class="cl-area-header">
+                    <div class="cl-area-icon" style="background:rgba(156,122,60,0.1); color:var(--accent);">🎯</div>
+                    <div class="cl-area-meta">
+                        <div class="cl-area-name">가치 정립 — 나를 세우기</div>
+                        <div class="cl-area-counter"><span class="cl-area-cnt">0</span> / 3 선택</div>
+                    </div>
+                    <div class="cl-area-dots">
+                        <span class="cl-dot"></span><span class="cl-dot"></span><span class="cl-dot"></span>
+                    </div>
+                </div>
+                <ul class="checklist">
+                    <li><span class="cl-box"></span><span class="cl-text"><strong>핵심가치 선언문 작성:</strong> 3가지 핵심가치를 한 문장으로 담은 '나의 미션 선언문'을 작성한다</span></li>
+                    <li><span class="cl-box"></span><span class="cl-text"><strong>가치 기반 의사결정 연습:</strong> 일주일간 중요 결정을 내릴 때 "이것이 내 핵심가치와 일치하는가?"를 먼저 묻는다</span></li>
+                    <li><span class="cl-box"></span><span class="cl-text"><strong>가치 시각화:</strong> 핵심가치 3단어를 눈에 잘 보이는 곳(바탕화면, 책상, 다이어리)에 배치한다</span></li>
+                    <li><span class="cl-box"></span><span class="cl-text"><strong>가치 일기 쓰기:</strong> 매일 저녁 "오늘 나의 핵심가치를 실천한 순간"을 한 줄로 기록한다</span></li>
+                    <li><span class="cl-box"></span><span class="cl-text"><strong>가치 기반 우선순위:</strong> 매주 월요일 할 일 목록을 핵심가치 기준으로 우선순위를 재배열한다</span></li>
+                </ul>
+            </div>
+
+            <!-- Area B -->
+            <div class="cl-area" data-area="B" data-max="3">
+                <div class="cl-area-header">
+                    <div class="cl-area-icon" style="background:rgba(59,125,216,0.1); color:var(--blue);">🤖</div>
+                    <div class="cl-area-meta">
+                        <div class="cl-area-name">AI 역량 — 도구를 장착하기</div>
+                        <div class="cl-area-counter"><span class="cl-area-cnt">0</span> / 3 선택</div>
+                    </div>
+                    <div class="cl-area-dots">
+                        <span class="cl-dot"></span><span class="cl-dot"></span><span class="cl-dot"></span>
+                    </div>
+                </div>
+                <ul class="checklist">
+                    <li><span class="cl-box"></span><span class="cl-text"><strong>AI 리터러시 키우기:</strong> ChatGPT·Claude 등 생성형 AI를 주 3회 이상 업무나 학습에 활용해본다</span></li>
+                    <li><span class="cl-box"></span><span class="cl-text"><strong>질문력 훈련:</strong> 좋은 결과를 위한 '좋은 질문'을 만드는 프롬프트 엔지니어링을 연습한다</span></li>
+                    <li><span class="cl-box"></span><span class="cl-text"><strong>AI+가치 연결:</strong> "나의 핵심가치를 실현하기 위해 AI를 어떻게 활용할 수 있을까?" 아이디어를 3개 이상 적는다</span></li>
+                    <li><span class="cl-box"></span><span class="cl-text"><strong>AI 협업 프로젝트:</strong> AI를 활용해 한 가지 개인 프로젝트(글쓰기, 분석, 학습 등)를 완성해본다</span></li>
+                    <li><span class="cl-box"></span><span class="cl-text"><strong>AI 윤리 이해:</strong> AI 편향과 한계를 이해하고, 비판적으로 AI 결과물을 평가하는 습관을 기른다</span></li>
+                </ul>
+            </div>
+
+            <!-- Area C -->
+            <div class="cl-area" data-area="C" data-max="2">
+                <div class="cl-area-header">
+                    <div class="cl-area-icon" style="background:rgba(124,92,191,0.1); color:var(--purple);">🚀</div>
+                    <div class="cl-area-meta">
+                        <div class="cl-area-name">비전 설계 — 미래를 그리기</div>
+                        <div class="cl-area-counter"><span class="cl-area-cnt">0</span> / 2 선택</div>
+                    </div>
+                    <div class="cl-area-dots">
+                        <span class="cl-dot"></span><span class="cl-dot"></span>
+                    </div>
+                </div>
+                <ul class="checklist">
+                    <li><span class="cl-box"></span><span class="cl-text"><strong>5년 후 비전 작성:</strong> 핵심가치가 완전히 실현된 5년 후 나의 모습을 구체적으로 써본다</span></li>
+                    <li><span class="cl-box"></span><span class="cl-text"><strong>대담한 도전 1가지 선언:</strong> 최윤식 박사가 말하는 '대담한 도전'을 나의 분야에서 1가지 구체화한다</span></li>
+                    <li><span class="cl-box"></span><span class="cl-text"><strong>AI 시대 경쟁력 분석:</strong> 내 직업/분야에서 AI가 대체할 영역과 나만이 할 수 있는 영역을 구분한다</span></li>
+                    <li><span class="cl-box"></span><span class="cl-text"><strong>미래 시나리오 작성:</strong> 나의 핵심가치 중심으로 최선·중립·최악 3가지 미래 시나리오를 그려본다</span></li>
+                </ul>
+            </div>
+
+            <!-- Area D -->
+            <div class="cl-area" data-area="D" data-max="2">
+                <div class="cl-area-header">
+                    <div class="cl-area-icon" style="background:rgba(212,80,106,0.1); color:var(--rose);">🔁</div>
+                    <div class="cl-area-meta">
+                        <div class="cl-area-name">실천과 습관 — 매일을 바꾸기</div>
+                        <div class="cl-area-counter"><span class="cl-area-cnt">0</span> / 2 선택</div>
+                    </div>
+                    <div class="cl-area-dots">
+                        <span class="cl-dot"></span><span class="cl-dot"></span>
+                    </div>
+                </div>
+                <ul class="checklist">
+                    <li><span class="cl-box"></span><span class="cl-text"><strong>통찰력 루틴 만들기:</strong> 매주 1시간 미래 트렌드 리포트를 읽고 나의 가치와 연결짓는 시간을 갖는다</span></li>
+                    <li><span class="cl-box"></span><span class="cl-text"><strong>가치 기반 네트워크:</strong> 같은 핵심가치를 공유하는 사람 3명을 찾아 정기적으로 대화한다</span></li>
+                    <li><span class="cl-box"></span><span class="cl-text"><strong>작은 실험 습관:</strong> 매달 1가지 새로운 시도를 하고, 핵심가치와의 연결점을 기록한다</span></li>
+                    <li><span class="cl-box"></span><span class="cl-text"><strong>감사·성찰 루틴:</strong> 매주 금요일 "핵심가치를 살린 순간 3가지"를 되돌아보며 감사일지를 쓴다</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Coaching 4: 최종 메시지 -->
+        <div class="coaching-section" style="text-align:center; border-color: var(--accent-dark);">
+            <h3 style="justify-content:center;"><span class="icon" style="background:rgba(251,113,133,0.15); color:var(--rose);">💎</span> 당신에게 보내는 메시지</h3>
+            <p id="finalMessage" style="font-size:15px; max-width:560px; margin:16px auto; line-height:1.9; color:var(--text);"></p>
+        </div>
+
+        <!-- Action buttons -->
+        <div class="btn-row" style="margin-top:40px;">
+            <button class="btn btn-primary" onclick="openCert('print')">🖨️ 인쇄하기</button>
+            <button class="btn btn-ghost" onclick="openCert('save')">💾 저장하기</button>
+            <button class="btn btn-secondary" onclick="restart()">🔄 다시하기</button>
+        </div>
+
+        <!-- Bottom branding -->
+        <div style="text-align:center; margin-top: 48px; padding-top: 28px; border-top: 1px solid var(--border);">
+            <a href="https://vision-ai-lab.vercel.app/#home" target="_blank" rel="noopener"
+               style="display:inline-flex; align-items:center; gap:6px; padding:8px 20px;
+                      background:var(--surface); border:1px solid var(--accent-dark);
+                      border-radius:100px; text-decoration:none; color:var(--accent);
+                      font-size:13px; font-weight:600; transition:all 0.3s;"
+               onmouseover="this.style.background='var(--accent-glow)';this.style.borderColor='var(--accent)'"
+               onmouseout="this.style.background='var(--surface)';this.style.borderColor='var(--accent-dark)'">
+                🏛️ 비전AI교육연구소
+            </a>
+            <div style="font-size: 12px; color: var(--text-muted); margin-top: 14px; letter-spacing: 3px; font-weight: 500;">
+                Trinity AI Forum
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Certificate overlay -->
+<div id="certOverlay" class="cert-overlay">
+    <div class="cert-toolbar" id="certToolbar">
+        <div class="cert-toolbar-info" id="certToolbarInfo"></div>
+        <div class="cert-toolbar-btns">
+            <button class="cert-btn" onclick="doCopyAll()">📋 복사</button>
+            <button class="cert-btn cert-btn-accent" onclick="doPrintPage()">🖨️ 인쇄</button>
+            <button class="cert-btn" onclick="closeCert()">✕ 닫기</button>
+        </div>
+    </div>
+    <div class="cert-content" id="certContent"></div>
+</div>
+
+<!-- Copy toast -->
+<div class="copy-toast" id="copyToast">✓ 클립보드에 복사되었습니다</div>
+
+<script>
+// ═══ DATA ═══
+const coreValues = [
+    { category: '개인의 성장과 진실성', name: '정직', description: '진실하고 투명하게 행동하는 자세' },
+    { category: '개인의 성장과 진실성', name: '책임감', description: '자신의 말과 행동에 책임을 지는 태도' },
+    { category: '개인의 성장과 진실성', name: '겸손', description: '자신을 낮추고 타인을 존중하며 배우려는 마음' },
+    { category: '개인의 성장과 진실성', name: '용기', description: '어려움과 불의에 맞서는 대담함' },
+    { category: '개인의 성장과 진실성', name: '배움', description: '새로운 지식과 기술을 습득하려는 의지' },
+    { category: '개인의 성장과 진실성', name: '자기성찰', description: '자신을 깊이 들여다보고 발전의 계기로 삼는 것' },
+    { category: '개인의 성장과 진실성', name: '끈기', description: '어려움에도 포기하지 않고 나아가는 힘' },
+    { category: '개인의 성장과 진실성', name: '열정', description: '일과 삶에 대한 뜨거운 마음과 에너지' },
+    { category: '개인의 성장과 진실성', name: '균형', description: '일, 삶, 관계 등 모든 면에서 조화를 추구하는 것' },
+    { category: '개인의 성장과 진실성', name: '건강', description: '신체적, 정신적 안녕을 최우선으로 여기는 태도' },
+    { category: '개인의 성장과 진실성', name: '긍정', description: '어려움 속에서도 희망을 찾고 긍정적으로 생각하는 힘' },
+    { category: '개인의 성장과 진실성', name: '신념', description: '자신의 가치와 원칙에 대한 확고한 믿음' },
+    { category: '개인의 성장과 진실성', name: '진정성', description: '꾸밈없이 자신 본연의 모습으로 살아가는 것' },
+    { category: '공동체와 관계', name: '신뢰', description: '서로 믿고 의지할 수 있는 관계의 기반' },
+    { category: '공동체와 관계', name: '존중', description: '상대방의 생각, 문화, 가치를 인정하고 귀하게 여기는 태도' },
+    { category: '공동체와 관계', name: '공감', description: '상대방의 감정과 입장을 깊이 이해하고 함께 느끼는 능력' },
+    { category: '공동체와 관계', name: '소통', description: '명확하고 진솔하게 의견과 감정을 나누는 것' },
+    { category: '공동체와 관계', name: '협력', description: '공동의 목표를 위해 함께 힘을 모으는 것' },
+    { category: '공동체와 관계', name: '감사', description: '주어진 것에 대해 고마움을 표현하는 마음' },
+    { category: '공동체와 관계', name: '배려', description: '상대방의 편의와 입장을 먼저 생각하는 마음' },
+    { category: '공동체와 관계', name: '포용', description: '다양성을 인정하고 모두를 차별 없이 대하는 태도' },
+    { category: '공동체와 관계', name: '나눔', description: '자신이 가진 것을 기꺼이 나누는 이타적인 마음' },
+    { category: '공동체와 관계', name: '헌신', description: '공동의 목표나 가치를 위해 자신을 기꺼이 바치는 것' },
+    { category: '공동체와 관계', name: '연결', description: '사람들과 깊고 의미 있는 관계를 맺는 것' },
+    { category: '공동체와 관계', name: '조화', description: '갈등을 최소화하고 평화로운 관계를 유지하는 것' },
+    { category: '업무와 성취', name: '성장', description: '현재에 안주하지 않고 끊임없이 발전하려는 자세' },
+    { category: '업무와 성취', name: '성취', description: '목표를 성공적으로 달성하고 결과를 만들어내는 것' },
+    { category: '업무와 성취', name: '전문성', description: '자신의 분야에서 최고의 지식과 기술을 갖추는 것' },
+    { category: '업무와 성취', name: '효율성', description: '최소한의 자원으로 최대의 결과를 만들어내는 능력' },
+    { category: '업무와 성취', name: '품질', description: '높은 기준을 가지고 최상의 결과물을 추구하는 태도' },
+    { category: '업무와 성취', name: '고객중심', description: '모든 의사결정의 중심에 고객을 두는 것' },
+    { category: '업무와 성취', name: '주도성', description: '스스로 일을 찾아 나서는 능동적 태도' },
+    { category: '업무와 성취', name: '탁월함', description: '최고를 지향하며 평범함을 넘어서려는 노력' },
+    { category: '업무와 성취', name: '목표지향', description: '명확한 목표를 세우고 집중하여 달성하는 것' },
+    { category: '업무와 성취', name: '결과', description: '과정뿐만 아니라 실질적인 결과로 증명하는 것' },
+    { category: '업무와 성취', name: '집중', description: '중요한 일에 에너지를 모아 몰입하는 능력' },
+    { category: '업무와 성취', name: '도전', description: '어려운 과제에 기꺼이 맞서며 한계를 극복하는 것' },
+    { category: '혁신과 사고방식', name: '혁신', description: '기존의 틀을 깨고 새로운 가치를 창출하는 것' },
+    { category: '혁신과 사고방식', name: '창의성', description: '새롭고 독창적인 아이디어를 생각해 내는 능력' },
+    { category: '혁신과 사고방식', name: '유연성', description: '변화하는 상황에 민첩하게 적응하는 태도' },
+    { category: '혁신과 사고방식', name: '개방성', description: '새로운 아이디어와 다른 의견을 편견 없이 받아들이는 자세' },
+    { category: '혁신과 사고방식', name: '모험', description: '미지의 영역을 탐험하고 새로운 시도를 즐기는 정신' },
+    { category: '혁신과 사고방식', name: '단순함', description: '복잡한 문제를 단순하고 명쾌하게 만드는 능력' },
+    { category: '혁신과 사고방식', name: '호기심', description: '세상과 현상에 대해 끊임없이 질문하고 탐구하는 태도' },
+    { category: '혁신과 사고방식', name: '미래지향', description: '현재를 넘어 미래를 준비하고 내다보는 시각' },
+    { category: '혁신과 사고방식', name: '실험정신', description: '실패를 두려워하지 않고 과감하게 시도하는 자세' },
+    { category: '혁신과 사고방식', name: '적응력', description: '어떤 환경에서도 살아남고 성장하는 능력' },
+    { category: '혁신과 사고방식', name: '지혜', description: '지식과 경험을 바탕으로 현명한 판단을 내리는 능력' },
+    { category: '혁신과 사고방식', name: '큰 그림', description: '세부적인 것에 얽매이지 않고 전체를 보는 시각' },
+    { category: '혁신과 사고방식', name: '담대함', description: '위험을 감수하고 대담하게 행동하는 용기' }
+];
+
+// Value → AI era connection map
+const valueAIMap = {
+    '정직': 'AI 딥페이크 시대에 진실을 판별하고 진정성 있는 소통을 이끄는 리더',
+    '책임감': 'AI 윤리와 결과에 대한 책임을 지는 기술-인간 브릿지 역할',
+    '겸손': 'AI의 한계와 인간의 한계를 모두 인정하며 균형 잡힌 판단을 내리는 지혜',
+    '용기': 'AI가 대체할 수 없는 영역에서 대담한 도전과 의사결정을 내리는 힘',
+    '배움': '평생학습자로서 AI 기술의 변화를 지속적으로 흡수하는 성장 마인드셋',
+    '자기성찰': 'AI 추천 알고리즘에 휘둘리지 않고 자신만의 기준을 세우는 내면의 힘',
+    '끈기': '기술 변화의 혼란 속에서도 장기적 비전을 포기하지 않는 지속력',
+    '열정': 'AI가 모방할 수 없는 인간 고유의 동기부여와 몰입의 에너지',
+    '균형': 'AI 효율성 추구와 인간적 삶의 가치 사이에서 건강한 균형을 잡는 능력',
+    '건강': 'AI 과의존과 디지털 피로를 예방하며 지속가능한 웰빙을 유지하는 전략',
+    '긍정': '기술 대체 불안을 기회로 전환하는 회복탄력성과 미래 낙관주의',
+    '신념': '알고리즘의 편향에 흔들리지 않는 확고한 원칙과 도덕적 기준',
+    '진정성': 'AI 생성 콘텐츠 범람 시대에 진짜 인간다움이 되는 최고의 차별화 요소',
+    '신뢰': 'AI와 인간의 협업에서 가장 핵심이 되는 관계 자본 구축',
+    '존중': '다양한 관점과 AI 윤리를 존중하며 포용적 기술 생태계를 만드는 역할',
+    '공감': 'AI가 절대 대체할 수 없는 인간 고유 역량으로, 미래 리더십의 핵심',
+    '소통': '인간-AI, 인간-인간 사이의 복잡한 소통을 매개하는 핵심 역량',
+    '협력': 'AI와 인간, 다양한 분야의 전문가를 연결하는 융합적 협업 능력',
+    '감사': '기술 발전의 혜택을 인식하면서도 인간관계의 소중함을 잃지 않는 지혜',
+    '배려': 'AI 서비스 설계에서 인간 중심 사고(Human-Centered Design)를 이끄는 가치',
+    '포용': 'AI 격차(Digital Divide)를 해소하고 모두를 위한 기술 접근성을 추구',
+    '나눔': 'AI 혜택의 공정한 분배와 지식의 민주화를 실천하는 리더십',
+    '헌신': '공동체의 미래를 위해 기술과 인간성의 조화를 위해 힘쓰는 사명감',
+    '연결': 'AI 시대에 오히려 더 희소해지는 깊은 인간적 유대를 만드는 능력',
+    '조화': '기술과 자연, 효율과 인간성 사이의 균형을 추구하는 통합적 시각',
+    '성장': '제4의 물결 속에서 끊임없이 자기를 재발명하는 성장형 마인드셋',
+    '성취': 'AI 도구를 활용해 이전에 불가능했던 수준의 성과를 달성하는 전략',
+    '전문성': 'AI와 공존하며 대체 불가능한 깊이의 전문성을 갖추는 T자형 인재',
+    '효율성': 'AI 자동화를 전략적으로 활용해 시간과 에너지를 고부가가치 활동에 집중',
+    '품질': 'AI 산출물의 품질을 판단하고 인간적 수준으로 끌어올리는 큐레이터 역할',
+    '고객중심': 'AI 데이터 분석을 넘어 고객의 진짜 감정과 니즈를 읽는 통찰력',
+    '주도성': 'AI 시대 변화를 기다리지 않고 선제적으로 기회를 만들어내는 실행력',
+    '탁월함': 'AI 평균 수준의 아웃풋을 넘어 인간만의 탁월한 결과물을 창출',
+    '목표지향': 'AI 정보 과잉 시대에 핵심 목표에 집중하고 실행하는 전략적 사고',
+    '결과': 'AI 도구를 활용한 빠른 프로토타이핑과 실질적 성과 창출 역량',
+    '집중': 'AI 알림과 디지털 산만함 속에서 깊은 몰입(Deep Work)을 유지하는 힘',
+    '도전': '기존 패러다임을 파괴하는 대담한 시도로 새로운 기회를 선점하는 역량',
+    '혁신': 'AI를 활용해 기존의 틀을 깨는 창조적 파괴를 주도하는 이노베이터',
+    '창의성': 'AI가 생성한 수천 개의 옵션에서 진짜 가치 있는 것을 선별하는 창의적 안목',
+    '유연성': '빠르게 변하는 기술 환경에서 피벗하고 적응하는 민첩한 사고방식',
+    '개방성': '새로운 AI 기술과 방법론을 편견 없이 수용하고 실험하는 태도',
+    '모험': '안전지대를 벗어나 AI 시대의 블루오션을 탐험하는 개척자 정신',
+    '단순함': 'AI가 만들어내는 복잡한 정보를 핵심만 추려 전달하는 통찰력',
+    '호기심': 'AI와 함께 끊임없이 질문하고 탐구하며 새로운 가능성을 여는 탐험가',
+    '미래지향': '최윤식 박사가 말하는 미래 통찰력으로 5~10년 후를 미리 준비하는 선견지명',
+    '실험정신': '실패를 빠르게 학습하는 린(Lean) 방식으로 AI 시대 혁신을 주도',
+    '적응력': '예측 불가능한 변화에도 핵심가치를 지키며 새 환경에 적응하는 생존 역량',
+    '지혜': 'AI의 지식을 넘어 맥락과 윤리를 판단하는 인간 고유의 현명함',
+    '큰 그림': '세부 기술에 매몰되지 않고 사회·경제·기술의 거시적 흐름을 읽는 안목',
+    '담대함': '불확실성 속에서 과감한 결단을 내리는 리더십 — AI 시대의 핵심 역량'
+};
+
+// ═══ STATE ═══
+let state = { step: 1, sel10: [], sel5: [], sel3: [] };
+
+// ═══ JOSA HELPER ═══
+function josa(word, p) {
+    const last = word.charCodeAt(word.length - 1);
+    const has = (last - 0xAC00) % 28 > 0;
+    if (p === '은/는') return has ? '은' : '는';
+    if (p === '이/가') return has ? '이' : '가';
+    if (p === '을/를') return has ? '을' : '를';
+    if (p === '과/와') return has ? '과' : '와';
+    return '';
+}
+
+// ═══ RENDER STEP 1 ═══
+const CAT_MAX = 3; // max selections per category
+
+function renderStep1() {
+    const container = document.getElementById('step1Container');
+    container.innerHTML = '';
+    const categories = [...new Set(coreValues.map(v => v.category))];
+    categories.forEach(cat => {
+        const sec = document.createElement('div');
+        sec.className = 'category-section';
+        sec.dataset.cat = cat;
+
+        // Category header with counter + dots
+        const header = document.createElement('div');
+        header.className = 'cat-header';
+        header.dataset.cat = cat;
+        header.innerHTML = `
+            <div class="cat-header-bar"></div>
+            <div class="cat-header-name">${cat}</div>
+            <div class="cat-header-counter">
+                <span class="cat-cnt"><b>0</b> / ${CAT_MAX}</span>
+                <div class="cat-dots">
+                    ${'<span class="cat-dot"></span>'.repeat(CAT_MAX)}
+                </div>
+            </div>
+        `;
+        sec.appendChild(header);
+
+        const grid = document.createElement('div');
+        grid.className = 'values-grid';
+        coreValues.filter(v => v.category === cat).forEach(v => {
+            const card = document.createElement('div');
+            card.className = 'value-card';
+            card.dataset.name = v.name;
+            card.dataset.cat = cat;
+            card.innerHTML = `
+                <div class="vc-check"></div>
+                <div class="vc-name">${v.name}</div>
+                <div class="vc-desc">${v.description}</div>
+            `;
+            card.onclick = () => toggleStep1(v.name, card);
+            grid.appendChild(card);
+        });
+        sec.appendChild(grid);
+        container.appendChild(sec);
+    });
+}
+
+function getCatCount(cat) {
+    return state.sel10.filter(name => {
+        const v = coreValues.find(x => x.name === name);
+        return v && v.category === cat;
+    }).length;
+}
+
+function toggleStep1(name, card) {
+    const cat = card.dataset.cat;
+    if (state.sel10.includes(name)) {
+        state.sel10 = state.sel10.filter(n => n !== name);
+        card.classList.remove('selected');
+    } else {
+        // Check both total limit and per-category limit
+        if (state.sel10.length >= 10) return;
+        if (getCatCount(cat) >= CAT_MAX) return;
+        state.sel10.push(name);
+        card.classList.add('selected');
+    }
+    updateStep1UI();
+}
+
+function updateStep1UI() {
+    document.getElementById('c1').textContent = state.sel10.length;
+    document.getElementById('toStep2').disabled = state.sel10.length !== 10;
+
+    const categories = [...new Set(coreValues.map(v => v.category))];
+    categories.forEach(cat => {
+        const count = getCatCount(cat);
+        const isCatFull = count >= CAT_MAX;
+        const isTotalFull = state.sel10.length >= 10;
+
+        // Update header counter + dots
+        const header = document.querySelector(`.cat-header[data-cat="${cat}"]`);
+        if (header) {
+            header.querySelector('.cat-cnt').innerHTML = `<b>${count}</b> / ${CAT_MAX}`;
+            const dots = header.querySelectorAll('.cat-dot');
+            dots.forEach((d, i) => d.classList.toggle('filled', i < count));
+            header.classList.toggle('cat-full', isCatFull);
+        }
+
+        // Disable unchecked cards in this category if cat full or total full
+        document.querySelectorAll(`.value-card[data-cat="${cat}"]`).forEach(c => {
+            if (!c.classList.contains('selected') && (isCatFull || isTotalFull)) {
+                c.classList.add('disabled');
+            } else {
+                c.classList.remove('disabled');
+            }
+        });
+    });
+}
+
+// ═══ RENDER STEP 2 ═══
+function renderStep2() {
+    const container = document.getElementById('step2Container');
+    container.innerHTML = '';
+    state.sel5 = [];
+    state.sel10.forEach(name => {
+        const v = coreValues.find(x => x.name === name);
+        const card = document.createElement('div');
+        card.className = 'step2-card';
+        card.dataset.name = v.name;
+        card.innerHTML = `
+            <div class="s2-rank"></div>
+            <div class="s2-name">${v.name}</div>
+            <div class="s2-desc">${v.description}</div>
+        `;
+        card.onclick = () => toggleStep2(v.name, card);
+        container.appendChild(card);
+    });
+}
+
+function toggleStep2(name, card) {
+    if (state.sel5.includes(name)) {
+        state.sel5 = state.sel5.filter(n => n !== name);
+        card.classList.remove('selected');
+        card.querySelector('.s2-rank').textContent = '';
+    } else if (state.sel5.length < 5) {
+        state.sel5.push(name);
+        card.classList.add('selected');
+        card.querySelector('.s2-rank').textContent = state.sel5.length;
+    }
+    updateStep2UI();
+}
+
+function updateStep2UI() {
+    document.getElementById('c2').textContent = state.sel5.length;
+    document.getElementById('toStep3').disabled = state.sel5.length !== 5;
+    // re-index ranks
+    document.querySelectorAll('#step2Container .step2-card').forEach(c => {
+        const idx = state.sel5.indexOf(c.dataset.name);
+        if (idx >= 0) c.querySelector('.s2-rank').textContent = idx + 1;
+    });
+    document.querySelectorAll('#step2Container .step2-card').forEach(c => {
+        if (state.sel5.length >= 5 && !c.classList.contains('selected')) {
+            c.classList.add('disabled');
+        } else {
+            c.classList.remove('disabled');
+        }
+    });
+}
+
+// ═══ RENDER STEP 3 ═══
+function renderStep3() {
+    const container = document.getElementById('step3Container');
+    container.innerHTML = '';
+    state.sel3 = [];
+    state.sel5.forEach(name => {
+        const v = coreValues.find(x => x.name === name);
+        const card = document.createElement('div');
+        card.className = 'step3-card';
+        card.dataset.name = v.name;
+        card.innerHTML = `
+            <div class="s3-check"></div>
+            <div class="s3-name">${v.name}</div>
+            <div class="s3-desc">${v.description}</div>
+        `;
+        card.onclick = () => toggleStep3(v.name, card);
+        container.appendChild(card);
+    });
+}
+
+function toggleStep3(name, card) {
+    if (state.sel3.includes(name)) {
+        state.sel3 = state.sel3.filter(n => n !== name);
+        card.classList.remove('selected');
+    } else if (state.sel3.length < 3) {
+        state.sel3.push(name);
+        card.classList.add('selected');
+    }
+    updateStep3UI();
+}
+
+function updateStep3UI() {
+    document.getElementById('c3').textContent = state.sel3.length;
+    document.getElementById('toResult').disabled = state.sel3.length !== 3;
+    document.getElementById('reflectionBox').style.display = state.sel3.length === 3 ? 'block' : 'none';
+    document.querySelectorAll('#step3Container .step3-card').forEach(c => {
+        if (state.sel3.length >= 3 && !c.classList.contains('selected')) {
+            c.classList.add('disabled');
+        } else {
+            c.classList.remove('disabled');
+        }
+    });
+    // Update check marks
+    document.querySelectorAll('#step3Container .step3-card').forEach(c => {
+        const check = c.querySelector('.s3-check');
+        check.textContent = c.classList.contains('selected') ? '✓' : '';
+    });
+}
+
+// ═══ RESULT ═══
+function renderResult() {
+    const [v1, v2, v3] = state.sel3;
+    // Values display
+    const rv = document.getElementById('resultValues');
+    rv.innerHTML = state.sel3.map(v => `<div class="result-value-tag">${v}</div>`).join('');
+
+    // Introduction
+    const templates = [
+        `저에게 <b>${v1}</b>${josa(v1,'은/는')} 삶의 단단한 뿌리가 되어주고, <b>${v2}</b>${josa(v2,'은/는')} 세상을 향해 뻗어 나가는 가지가 됩니다. 그리고 이 모든 것을 통해 <b>${v3}</b>${josa(v3,'이/가')}라는 열매를 맺고자 노력하는 사람, 바로 저입니다.`,
+        `저는 <b>${v1}</b>이라는 횃불로 제 길을 밝히고, <b>${v2}</b>의 마음으로 사람들과 함께 걸으며, 저 멀리 빛나는 <b>${v3}</b>이라는 별을 향해 나아갑니다.`,
+        `무엇을 하든 <b>${v1}</b>의 진심을 담고, 누구를 만나든 <b>${v2}</b>로 관계를 맺습니다. 이 모든 과정이 쌓여 제가 꿈꾸는 <b>${v3}</b>${josa(v3,'을/를')} 이룰 수 있다고 믿습니다.`,
+        `제 삶의 나침반은 세 가지를 가리킵니다. <b>${v1}</b>${josa(v1,'을/를')} 향한 신념, <b>${v2}</b>${josa(v2,'을/를')} 통한 연결, 그리고 <b>${v3}</b>${josa(v3,'을/를')} 향한 끊임없는 도전입니다.`,
+        `저는 <b>${v1}</b>${josa(v1,'을/를')} 기반으로 생각하고, <b>${v2}</b>${josa(v2,'을/를')} 통해 행동하며, 그 결과로 <b>${v3}</b>${josa(v3,'을/를')} 만들어내는 사람이 되고 싶습니다.`
+    ];
+    const intro = templates[Math.floor(Math.random() * templates.length)];
+    document.getElementById('resultIntro').innerHTML = intro;
+
+    // Reflection
+    const ref = document.getElementById('reflectionText').value.trim();
+    if (ref) {
+        document.getElementById('resultReflection').style.display = 'block';
+        document.getElementById('resultReflectionText').textContent = ref;
+    }
+
+    // Coaching values
+    document.getElementById('coachVal1').textContent = v1;
+    document.getElementById('coachVal2').textContent = v2;
+    document.getElementById('coachVal3').textContent = v3;
+
+    // Value-AI connections
+    const connList = document.getElementById('valueConnectionList');
+    connList.innerHTML = state.sel3.map(v => `
+        <div style="margin:12px 0; padding:16px; background:var(--surface2); border:1px solid var(--border); border-radius:var(--radius-sm);">
+            <div style="font-weight:700; color:var(--accent-light); margin-bottom:6px; font-size:15px;">${v}</div>
+            <div style="font-size:13px; color:var(--text-dim); line-height:1.7;">→ ${valueAIMap[v] || 'AI 시대에 당신만의 독특한 가치를 발휘하는 영역'}</div>
+        </div>
+    `).join('');
+
+    // Final message
+    const msgs = [
+        `<b>${v1}</b>${josa(v1,'과/와')} <b>${v2}</b>, <b>${v3}</b>${josa(v3,'을/를')} 가진 당신은 AI가 결코 대체할 수 없는 존재입니다. 최윤식 박사가 말하듯, 대담한 도전을 가능케 하는 용기는 의지가 아니라 <strong>통찰력</strong>에서 나옵니다. 당신의 핵심가치가 바로 그 통찰력의 원천입니다. 이 가치를 나침반 삼아 AI시대를 두려움이 아닌 기회로 맞이하세요.`,
+        `AI 시대에 가장 강력한 무기는 기술이 아니라 <strong>자기 자신을 아는 것</strong>입니다. <b>${v1}</b>, <b>${v2}</b>, <b>${v3}</b> — 이 세 단어는 수십억 개의 파라미터보다 더 소중한 당신만의 알고리즘입니다. 지금 이 순간부터, 이 가치에 기반한 대담한 도전을 시작하세요.`
+    ];
+    document.getElementById('finalMessage').innerHTML = msgs[Math.floor(Math.random() * msgs.length)];
+
+    // Init checklists
+    initChecklists();
+    updateOverallUI();
+}
+
+// ═══ NAVIGATION ═══
+function switchPanel(step) {
+    state.step = step;
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.getElementById('panel' + step).classList.add('active');
+    // Progress
+    for (let i = 1; i <= 4; i++) {
+        const ps = document.getElementById('ps' + i);
+        ps.classList.remove('active', 'done');
+        if (i < step) ps.classList.add('done');
+        else if (i === step) ps.classList.add('active');
+    }
+    for (let i = 1; i <= 3; i++) {
+        const pl = document.getElementById('pl' + i);
+        pl.classList.toggle('done', i < step);
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+document.getElementById('toStep2').onclick = () => { renderStep2(); switchPanel(2); };
+document.getElementById('toStep3').onclick = () => { renderStep3(); switchPanel(3); };
+document.getElementById('toResult').onclick = () => { renderResult(); switchPanel(4); };
+document.getElementById('backTo1').onclick = () => switchPanel(1);
+document.getElementById('backTo2').onclick = () => switchPanel(2);
+
+// ═══ CHECKLIST (area-limited) ═══
+function initChecklists() {
+    document.querySelectorAll('.cl-area').forEach(area => {
+        const max = parseInt(area.dataset.max);
+        area.querySelectorAll('.checklist li').forEach(li => {
+            li.onclick = () => handleCheckClick(li, area, max);
+        });
+    });
+}
+
+function handleCheckClick(li, area, max) {
+    const isChecked = li.classList.contains('checked');
+    if (!isChecked) {
+        const current = area.querySelectorAll('.checklist li.checked').length;
+        if (current >= max) return; // already at max
+    }
+    li.classList.toggle('checked');
+    li.querySelector('.cl-box').textContent = li.classList.contains('checked') ? '✓' : '';
+    updateAreaUI(area);
+    updateOverallUI();
+}
+
+function updateAreaUI(area) {
+    const max = parseInt(area.dataset.max);
+    const checked = area.querySelectorAll('.checklist li.checked').length;
+    // Counter
+    area.querySelector('.cl-area-cnt').textContent = checked;
+    // Dots
+    const dots = area.querySelectorAll('.cl-dot');
+    dots.forEach((dot, i) => dot.classList.toggle('filled', i < checked));
+    // Disable unchecked if full
+    const isFull = checked >= max;
+    area.classList.toggle('area-full', isFull);
+    area.querySelectorAll('.checklist li').forEach(li => {
+        if (!li.classList.contains('checked') && isFull) {
+            li.classList.add('disabled-item');
+        } else {
+            li.classList.remove('disabled-item');
+        }
+    });
+}
+
+function updateOverallUI() {
+    let total = 0, maxTotal = 0;
+    document.querySelectorAll('.cl-area').forEach(a => {
+        total += a.querySelectorAll('.checklist li.checked').length;
+        maxTotal += parseInt(a.dataset.max);
+    });
+    document.getElementById('clTotalChecked').textContent = total;
+    document.getElementById('clTotalMax').textContent = maxTotal;
+    document.getElementById('clRingNum').textContent = total;
+    // Ring
+    const circumference = 2 * Math.PI * 20; // r=20
+    const offset = circumference - (total / maxTotal) * circumference;
+    document.getElementById('clRingFill').style.strokeDashoffset = offset;
+}
+
+// legacy compat (used nowhere now but just in case)
+function toggleCheck(li) { }
+
+// ═══ CERTIFICATE OVERLAY ═══
+function openCert(mode) {
+    var overlay = document.getElementById('certOverlay');
+    var content = document.getElementById('certContent');
+    var toolbarInfo = document.getElementById('certToolbarInfo');
+
+    // Build certificate HTML
+    content.innerHTML = buildCertCard();
+
+    // Toolbar message
+    if (mode === 'print') {
+        toolbarInfo.innerHTML = '<strong>인쇄하기:</strong> 아래 <kbd>인쇄</kbd> 버튼 또는 키보드 <kbd>Ctrl</kbd>+<kbd>P</kbd> (Mac: <kbd>⌘</kbd>+<kbd>P</kbd>)';
+    } else {
+        toolbarInfo.innerHTML = '<strong>저장하기:</strong> <kbd>복사</kbd> 버튼으로 텍스트를 복사하거나, <kbd>인쇄</kbd>에서 PDF로 저장하세요';
+    }
+
+    overlay.classList.add('open');
+    overlay.scrollTop = 0;
+}
+
+function closeCert() {
+    document.getElementById('certOverlay').classList.remove('open');
+}
+
+function buildCertCard() {
+    var v1 = state.sel3[0], v2 = state.sel3[1], v3 = state.sel3[2];
+    var introHTML = document.getElementById('resultIntro').innerHTML;
+    var today = new Date();
+    var dateStr = today.getFullYear() + '년 ' + (today.getMonth()+1) + '월 ' + today.getDate() + '일';
+
+    var checkedItems = [];
+    document.querySelectorAll('.checklist li.checked').forEach(function(li) {
+        checkedItems.push(li.querySelector('.cl-text').textContent);
+    });
+
+    var clHTML = '';
+    if (checkedItems.length > 0) {
+        clHTML = '<div class="cert-cl"><h4>AI시대 비전 체크리스트</h4><ul>' +
+            checkedItems.map(function(t) { return '<li>' + t + '</li>'; }).join('') +
+            '</ul></div>';
+    }
+
+    return '<div class="cert-card">' +
+        '<h2>나의 핵심가치</h2>' +
+        '<div class="cert-sub">CORE VALUES DISCOVERY</div>' +
+        '<div class="cert-vals">' +
+            '<span class="cert-val">' + v1 + '</span>' +
+            '<span class="cert-val-dot">·</span>' +
+            '<span class="cert-val">' + v2 + '</span>' +
+            '<span class="cert-val-dot">·</span>' +
+            '<span class="cert-val">' + v3 + '</span>' +
+        '</div>' +
+        '<div class="cert-intro">' + introHTML + '</div>' +
+        '<div class="cert-date">' + dateStr + '</div>' +
+        clHTML +
+        '<div class="cert-brand">' +
+            '<div class="cert-brand-name">비전AI교육연구소 · Trinity AI Forum</div>' +
+            '<div class="cert-brand-sub">vision-ai-lab.vercel.app</div>' +
+        '</div>' +
+    '</div>';
+}
+
+// ═══ PRINT (within overlay) ═══
+function doPrintPage() {
+    try { window.print(); } catch(e) {
+        showToast('브라우저 메뉴에서 인쇄를 선택해주세요');
+    }
+}
+
+// ═══ COPY ALL TEXT ═══
+function doCopyAll() {
+    var text = buildPlainText();
+
+    // Try modern clipboard API first
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function() {
+            showToast('✓ 클립보드에 복사되었습니다');
+        }).catch(function() {
+            fallbackCopy(text);
+        });
+    } else {
+        fallbackCopy(text);
+    }
+}
+
+function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.cssText = 'position:fixed;left:-9999px;top:-9999px;opacity:0;';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    try {
+        var ok = document.execCommand('copy');
+        showToast(ok ? '✓ 클립보드에 복사되었습니다' : '텍스트를 직접 선택하여 복사해주세요');
+    } catch(e) {
+        showToast('텍스트를 직접 선택하여 복사해주세요');
+    }
+    document.body.removeChild(ta);
+}
+
+function showToast(msg) {
+    var toast = document.getElementById('copyToast');
+    toast.textContent = msg;
+    toast.classList.add('show');
+    setTimeout(function() { toast.classList.remove('show'); }, 2500);
+}
+
+function buildPlainText() {
+    var v1 = state.sel3[0], v2 = state.sel3[1], v3 = state.sel3[2];
+    var introEl = document.getElementById('resultIntro');
+    var introText = introEl ? introEl.textContent : '';
+    var today = new Date();
+    var dateStr = today.getFullYear() + '년 ' + (today.getMonth()+1) + '월 ' + today.getDate() + '일';
+
+    var lines = [];
+    lines.push('══════════════════════════════');
+    lines.push('       나의 핵심가치');
+    lines.push('   Core Values Discovery');
+    lines.push('══════════════════════════════');
+    lines.push('');
+    lines.push('  ★ ' + v1 + '  ·  ' + v2 + '  ·  ' + v3);
+    lines.push('');
+    lines.push('──────────────────────────────');
+    lines.push(introText);
+    lines.push('──────────────────────────────');
+    lines.push('');
+
+    var checkedItems = [];
+    document.querySelectorAll('.checklist li.checked').forEach(function(li) {
+        checkedItems.push(li.querySelector('.cl-text').textContent);
+    });
+    if (checkedItems.length > 0) {
+        lines.push('[ AI시대 비전 체크리스트 ]');
+        checkedItems.forEach(function(t) {
+            lines.push('☑ ' + t);
+        });
+        lines.push('');
+    }
+
+    lines.push(dateStr);
+    lines.push('');
+    lines.push('비전AI교육연구소 · Trinity AI Forum');
+    lines.push('https://vision-ai-lab.vercel.app');
+    lines.push('══════════════════════════════');
+
+    return lines.join('\n');
+}
+
+// ═══ RESTART ═══
+function restart() {
+    state = { step: 1, sel10: [], sel5: [], sel3: [] };
+    document.getElementById('reflectionText').value = '';
+    document.getElementById('resultReflection').style.display = 'none';
+    document.querySelectorAll('.checklist li').forEach(li => {
+        li.classList.remove('checked', 'disabled-item');
+        li.querySelector('.cl-box').textContent = '';
+    });
+    document.querySelectorAll('.cl-area').forEach(a => {
+        a.classList.remove('area-full');
+        a.querySelector('.cl-area-cnt').textContent = '0';
+        a.querySelectorAll('.cl-dot').forEach(d => d.classList.remove('filled'));
+    });
+    renderStep1();
+    switchPanel(1);
+}
+
+// ═══ INIT ═══
+renderStep1();
+</script>
+</body>
+</html>
